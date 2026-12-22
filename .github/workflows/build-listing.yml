@@ -2,6 +2,10 @@ name: Build Repo Listing
 
 on: 
   workflow_dispatch:
+    inputs:
+      uploader_version:
+        description: Continuous Avatar Uploader version required before deployment
+        type: string
   push:
     branches: main
     paths:
@@ -54,6 +58,16 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
  
+      - name: Verify the released package is in the listing
+        if: inputs.uploader_version != ''
+        env:
+          VERSION: ${{ inputs.uploader_version }}
+        run: |
+          jq -e --arg version "$VERSION" '
+            .packages["com.anatawa12.continuous-avatar-uploader"].versions[$version]
+            | .version == $version and (.zipSHA256 | length == 64)
+          ' Website/index.json
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
         

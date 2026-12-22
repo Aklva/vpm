@@ -13,6 +13,9 @@
 
 ## 一覧の更新
 
-パッケージの ZIP を GitHub Releases に公開したら、
+Continuous Avatar Uploader のリリースが公開されると、フォークの Actions が
 [Build Repo Listing](https://github.com/Aklva/vpm/actions/workflows/build-listing.yml)
-を main で実行します。配布元は [source.json](source.json) の `githubRepos` で管理します。
+を起動します。指定バージョンと ZIP の SHA-256 が一覧に含まれることを確認してから Pages に反映します。
+
+配布元は [source.json](source.json) の `githubRepos` で管理します。
+手動で再構築する場合は、上記ワークフローを main で実行してください。バージョンは省略できます。
