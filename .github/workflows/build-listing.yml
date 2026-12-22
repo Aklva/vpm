@@ -58,6 +58,14 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
  
+      - name: Check both package feeds before deployment
+        run: |
+          jq -e '
+            [.packages["com.anatawa12.continuous-avatar-uploader"],
+             .packages["io.github.aklva.blendshape-bone-fitter"]]
+            | all(.versions | length > 0 and all(.[]; (.zipSHA256 | length) == 64))
+          ' Website/index.json
+
       - name: Verify the released package is in the listing
         if: inputs.uploader_version != ''
         env:

@@ -11,6 +11,12 @@
 複数のアバターをグループにドラッグして一括登録できます。
 本家とパッケージ ID が共通なので、Manage Project で配布元とバージョンを確認し、片方だけを導入してください。
 
+## BlendShape Bone Fitter
+
+[BlendShape Bone Fitter](https://github.com/Aklva/BlendShapeBoneFitter) は、髪や尻尾の
+BlendShape に合わせてビルド時にボーンの位置を補正します。NDMF が必要です。
+新しいリリースを一覧に反映するには、下記のワークフローを手動で実行します。
+
 ## 一覧の更新
 
 Continuous Avatar Uploader のリリースが公開されると、フォークの Actions が
